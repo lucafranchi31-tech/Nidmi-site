@@ -44,7 +44,13 @@ a{color:var(--primary)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
 p{margin:0}
 
-.top{background:var(--navy);height:56px;display:flex;align-items:center;padding:0 var(--gut)}
+.top{background:var(--navy);height:56px;display:flex;align-items:center;
+     justify-content:space-between;padding:0 var(--gut);position:sticky;top:0;z-index:50}
+.chiudi{width:40px;height:40px;border-radius:50%;border:none;flex:none;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;font-size:19px;line-height:1;
+  display:grid;place-items:center;text-decoration:none;transition:background .18s,transform .18s}
+.chiudi:hover{background:rgba(255,255,255,.26);transform:scale(1.06)}
+.chiudi:active{transform:scale(.94)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo-mark{width:32px;height:32px;border-radius:9px;background:var(--logo) center/cover no-repeat;
            box-shadow:0 2px 8px rgba(0,0,0,.28);flex:none}
@@ -70,25 +76,47 @@ p{margin:0}
 h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
 .sub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
 
-.scelta{display:grid;gap:12px}
-@media(min-width:520px){.scelta{grid-template-columns:1fr 1fr}}
-.opt{position:relative;display:flex;flex-direction:column;gap:8px;background:#fff;overflow:hidden;
-     border:1.5px solid var(--border);border-radius:17px;padding:18px;cursor:pointer;
-     text-align:left;font-family:inherit;transition:border-color .25s,box-shadow .3s,transform .3s}
-.opt::before{content:"";position:absolute;inset:0;opacity:0;
-  background:linear-gradient(135deg,var(--navy),var(--primary));transition:opacity .3s}
+.scelta{display:grid;gap:13px}
+.opt{position:relative;display:flex;align-items:center;gap:15px;background:#fff;overflow:hidden;
+     border:2px solid var(--border);border-radius:19px;padding:18px 18px 18px 20px;cursor:pointer;
+     text-align:left;font-family:inherit;
+     transition:border-color .25s,box-shadow .3s,transform .3s}
+.opt::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .3s}
 .opt>*{position:relative;z-index:1}
-.opt:hover{border-color:#B9D2F5;transform:translateY(-2px)}
-.opt .ic{width:42px;height:42px;border-radius:12px;background:var(--pale);color:var(--primary);
-         display:grid;place-items:center;transition:.3s}
-.opt .ic svg{width:21px;height:21px}
-.opt b{font-size:15.5px;font-weight:800;letter-spacing:-.02em}
-.opt small{font-size:13px;color:var(--muted);line-height:1.4}
-.opt.on{border-color:transparent;box-shadow:0 14px 30px rgba(30,64,175,.3)}
+/* la banda di colore a sinistra distingue le due strade a colpo d'occhio */
+.opt::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;z-index:2}
+.opt .ic{width:56px;height:56px;border-radius:16px;flex:none;display:grid;place-items:center;transition:.3s}
+.opt .ic svg{width:29px;height:29px}
+.opt .tx{min-width:0}
+.opt b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.opt small{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:3px}
+.opt .segno{margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;
+  background:rgba(255,255,255,.24);color:#fff;display:grid;place-items:center;
+  opacity:0;transform:scale(.5);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.3,1)}
+.opt .segno svg{width:14px;height:14px}
+
+/* CERCO un professionista — blu */
+.opt[data-ruolo="cliente"]::after{background:var(--primary)}
+.opt[data-ruolo="cliente"] .ic{background:var(--pale);color:var(--primary)}
+.opt[data-ruolo="cliente"]::before{background:linear-gradient(135deg,var(--navy),var(--primary))}
+.opt[data-ruolo="cliente"]:hover{border-color:#9FC0F0}
+.opt[data-ruolo="cliente"].on{box-shadow:0 14px 32px rgba(30,64,175,.34)}
+
+/* SONO un professionista — arancione */
+.opt[data-ruolo="professionista"]::after{background:var(--accent)}
+.opt[data-ruolo="professionista"] .ic{background:#FFF4E0;color:var(--accent-deep)}
+.opt[data-ruolo="professionista"]::before{background:linear-gradient(135deg,#B45309,var(--accent))}
+.opt[data-ruolo="professionista"]:hover{border-color:#F6C97A}
+.opt[data-ruolo="professionista"].on{box-shadow:0 14px 32px rgba(245,158,11,.42)}
+
+.opt:hover{transform:translateY(-2px)}
+.opt.on{border-color:transparent;transform:none}
 .opt.on::before{opacity:1}
-.opt.on .ic{background:rgba(255,255,255,.18);color:#fff}
+.opt.on::after{opacity:0}
+.opt.on .ic{background:rgba(255,255,255,.2);color:#fff}
 .opt.on b{color:#fff}
-.opt.on small{color:rgba(255,255,255,.76)}
+.opt.on small{color:rgba(255,255,255,.8)}
+.opt.on .segno{opacity:1;transform:none}
 
 .campo{margin-bottom:16px}
 .campo label{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px}
@@ -100,6 +128,27 @@ h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
 .campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--light);background:#fff}
 .campo textarea{min-height:88px;resize:vertical;line-height:1.5}
 .campo .aiuto{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.ob{color:var(--accent-deep);font-weight:800;margin-left:2px}
+.nota-ob{font-size:12.5px;color:var(--muted);margin:-6px 0 18px}
+.nota-ob b{color:var(--accent-deep)}
+
+/* completamento della città */
+.sugg-box{position:relative}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:30;background:#fff;
+  border:1.5px solid var(--border);border-radius:13px;box-shadow:0 14px 32px rgba(15,31,61,.16);
+  max-height:230px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:none}
+.sugg.on{display:block}
+.sugg button{display:flex;width:100%;align-items:baseline;gap:9px;background:none;border:none;
+  padding:12px 15px;text-align:left;cursor:pointer;font-family:inherit;font-size:15px;
+  border-bottom:1px solid var(--border)}
+.sugg button:last-child{border-bottom:none}
+.sugg button:hover,.sugg button.sel{background:var(--pale)}
+.sugg button b{font-weight:700}
+.sugg button b mark{background:var(--gold);color:var(--text);border-radius:3px;padding:0 1px}
+.sugg button span{margin-left:auto;font-size:12.5px;color:var(--muted);flex:none}
+.auto{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;
+  background:var(--green);color:#fff;font-size:11px;font-weight:900;margin-left:7px;
+  vertical-align:-4px;line-height:1}
 .due{display:grid;gap:0}
 @media(min-width:480px){.due{grid-template-columns:1fr 1fr;gap:0 14px}}
 
@@ -150,6 +199,7 @@ h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
 <div class="top">
   <a class="logo" href="/"><span class="logo-mark" role="img" aria-label="Nidmi"></span>
   <span class="logo-txt" aria-hidden="true">nid<i>mi</i></span></a>
+  <a class="chiudi" href="/" aria-label="Chiudi e torna al sito">✕</a>
 </div>
 
 <header class="hero">
@@ -167,15 +217,15 @@ h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
       <h2>Chi sei?</h2>
       <p class="sub">Le domande cambiano a seconda della risposta.</p>
       <div class="scelta">
-        <button type="button" class="opt" data-ruolo="cliente">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-          <b>Cerco un professionista</b>
-          <small>Ho bisogno di lavori o servizi</small>
-        </button>
         <button type="button" class="opt" data-ruolo="professionista">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-          <b>Faccio un mestiere</b>
-          <small>Voglio nuovi clienti</small>
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h18a1 1 0 0 1 1 1V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8.5a1 1 0 0 1 1-1z"/><path d="M8.5 9.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3.5"/><path d="M2 14h20"/><path d="M10 12.6h4v2.8h-4z"/></svg></span>
+          <span class="tx"><b>Sono un professionista</b><small>Ho un mestiere e cerco clienti</small></span>
+          <span class="segno" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+        <button type="button" class="opt" data-ruolo="cliente">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg></span>
+          <span class="tx"><b>Cerco un professionista</b><small>Ho bisogno di un lavoro o un servizio</small></span>
+          <span class="segno" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
         </button>
       </div>
     </section>
@@ -185,52 +235,61 @@ h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
       <p class="passo">Passo 2 di 2</p>
       <h2 id="t2">I tuoi dati</h2>
       <p class="sub" id="s2"></p>
+      <p class="nota-ob">I campi con <b>*</b> sono obbligatori. Gli altri aiutano, ma puoi saltarli.</p>
       <div class="errore" id="err"></div>
 
       <div class="due">
-        <div class="campo"><label for="nome">Nome</label>
+        <div class="campo"><label for="nome">Nome<span class="ob">*</span></label>
           <input id="nome" type="text" autocomplete="given-name" required></div>
-        <div class="campo"><label for="cognome">Cognome</label>
+        <div class="campo"><label for="cognome">Cognome<span class="ob">*</span></label>
           <input id="cognome" type="text" autocomplete="family-name" required></div>
       </div>
 
-      <div class="campo"><label for="email">Email</label>
+      <div class="campo"><label for="email">Email<span class="ob">*</span></label>
         <input id="email" type="email" inputmode="email" autocomplete="email" required
                placeholder="la-tua@email.it"></div>
 
       <div class="due">
-        <div class="campo"><label for="citta">Città</label>
-          <input id="citta" type="text" autocomplete="address-level2" required></div>
-        <div class="campo"><label for="prov">Provincia</label>
-          <select id="prov" required><option value="">Scegli…</option></select></div>
+        <div class="campo sugg-box"><label for="citta">Città<span class="ob">*</span></label>
+          <input id="citta" type="text" autocomplete="off" autocapitalize="words"
+                 placeholder="" role="combobox"
+                 aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+          <div class="sugg" id="sugg" role="listbox"></div></div>
+        <div class="campo"><label for="prov">Provincia<span class="ob">*</span>
+            <span class="auto" id="autoProv" style="display:none" title="Compilata in automatico" aria-label="compilata in automatico">✓</span></label>
+          <select id="prov"><option value="">Scegli…</option></select></div>
       </div>
 
-      <div class="campo"><label for="tel">Telefono <span>· facoltativo</span></label>
+      <div class="campo"><label for="tel">Telefono</label>
         <input id="tel" type="tel" inputmode="tel" autocomplete="tel">
         <p class="aiuto">Solo se preferisci che ti contattiamo prima del lancio.</p></div>
 
       <!-- solo professionisti -->
       <div id="soloPro" class="nascosto">
-        <div class="campo"><label for="mestiere">Che mestiere fai?</label>
+        <div class="campo"><label for="mestiere">Che mestiere fai?<span class="ob">*</span></label>
           <select id="mestiere"><option value="">Scegli…</option></select></div>
 
-        <div class="campo"><label for="specialita">In cosa sei più bravo? <span>· facoltativo</span></label>
+        <div class="campo nascosto" id="boxAltro"><label for="mestiereAltro">Qual è il tuo mestiere?<span class="ob">*</span></label>
+          <input id="mestiereAltro" type="text" placeholder="Scrivilo tu">
+          <p class="aiuto">Ci serve per capire quali categorie aggiungere all'app.</p></div>
+
+        <div class="campo"><label for="specialita">In cosa sei più bravo?</label>
           <input id="specialita" type="text" placeholder="es. rifacimento bagni, caldaie, tinteggiature">
         </div>
 
         <div class="due">
-          <div class="campo"><label for="anni">Da quanti anni lavori?</label>
+          <div class="campo"><label for="anni">Da quanti anni lavori?<span class="ob">*</span></label>
             <select id="anni"><option value="">Scegli…</option>
               <option>Meno di 2</option><option>2–5</option><option>5–10</option>
               <option>10–20</option><option>Più di 20</option></select></div>
-          <div class="campo"><label for="raggio">Quanto ti sposti?</label>
+          <div class="campo"><label for="raggio">Quanto ti sposti?<span class="ob">*</span></label>
             <select id="raggio"><option value="">Scegli…</option>
               <option>Solo il mio comune</option><option>Entro 20 km</option>
               <option>Entro 50 km</option><option>Tutta la provincia</option>
               <option>Più province</option></select></div>
         </div>
 
-        <div class="campo"><label for="piva">Posizione fiscale</label>
+        <div class="campo"><label for="piva">Posizione fiscale<span class="ob">*</span></label>
           <select id="piva"><option value="">Scegli…</option>
             <option>Ho la partita IVA</option>
             <option>Sono un privato (prestazione occasionale)</option>
@@ -239,15 +298,19 @@ h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
         <div class="campo"><label>Quanti lavori in più vorresti al mese?</label>
           <div class="chips" id="volume"></div></div>
 
-        <div class="campo"><label for="sito">Sito o profilo social <span>· facoltativo</span></label>
+        <div class="campo"><label for="sito">Sito o profilo social</label>
           <input id="sito" type="text" placeholder="instagram.com/… oppure il tuo sito"></div>
       </div>
 
       <!-- solo clienti -->
       <div id="soloCli" class="nascosto">
-        <div class="campo"><label>Cosa ti servirebbe più spesso?</label>
+        <div class="campo"><label>Cosa ti servirebbe di più?<span class="ob">*</span></label>
           <div class="chips" id="servizi"></div>
-          <p class="aiuto">Puoi sceglierne più di uno.</p></div>
+          <p class="aiuto">Puoi sceglierne quanti vuoi.</p></div>
+
+        <div class="campo nascosto" id="boxServAltro"><label for="servAltro">Di cosa avresti bisogno?<span class="ob">*</span></label>
+          <input id="servAltro" type="text" placeholder="Scrivilo tu">
+          <p class="aiuto">Ci serve per capire quali servizi aggiungere all'app.</p></div>
 
         <div class="campo"><label for="quando">Quando avresti bisogno del primo lavoro?</label>
           <select id="quando"><option value="">Scegli…</option>
@@ -256,12 +319,12 @@ h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
             <option>Nessuna fretta, mi interessa il servizio</option></select></div>
       </div>
 
-      <div class="campo"><label for="fonte">Come ci hai conosciuto? <span>· facoltativo</span></label>
+      <div class="campo"><label for="fonte">Come ci hai conosciuto?</label>
         <select id="fonte"><option value="">Scegli…</option>
           <option>Instagram</option><option>Facebook</option><option>Passaparola</option>
           <option>Ricerca su Google</option><option>Altro</option></select></div>
 
-      <div class="campo"><label for="note">Vuoi dirci altro? <span>· facoltativo</span></label>
+      <div class="campo"><label for="note">Vuoi dirci altro?</label>
         <textarea id="note" placeholder="Un problema che hai avuto, una cosa che ti aspetti da Nidmi…"></textarea></div>
 
       <label class="consenso">
@@ -297,6 +360,136 @@ h2{margin:0 0 6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
 const ENDPOINT = "";
 /* ══════════════════════════════════════ */
 
+const COMUNI = [
+// capoluoghi
+"Agrigento|Agrigento","Alessandria|Alessandria","Ancona|Ancona","Aosta|Aosta","Arezzo|Arezzo",
+"Ascoli Piceno|Ascoli Piceno","Asti|Asti","Avellino|Avellino","Bari|Bari","Belluno|Belluno",
+"Benevento|Benevento","Bergamo|Bergamo","Biella|Biella","Bologna|Bologna","Bolzano|Bolzano",
+"Brescia|Brescia","Brindisi|Brindisi","Cagliari|Cagliari","Caltanissetta|Caltanissetta",
+"Campobasso|Campobasso","Caserta|Caserta","Catania|Catania","Catanzaro|Catanzaro","Chieti|Chieti",
+"Como|Como","Cosenza|Cosenza","Cremona|Cremona","Crotone|Crotone","Cuneo|Cuneo","Enna|Enna",
+"Fermo|Fermo","Ferrara|Ferrara","Firenze|Firenze","Foggia|Foggia","Frosinone|Frosinone",
+"Genova|Genova","Gorizia|Gorizia","Grosseto|Grosseto","Imperia|Imperia","Isernia|Isernia",
+"La Spezia|La Spezia","L'Aquila|L'Aquila","Latina|Latina","Lecce|Lecce","Lecco|Lecco",
+"Livorno|Livorno","Lodi|Lodi","Lucca|Lucca","Macerata|Macerata","Mantova|Mantova","Matera|Matera",
+"Messina|Messina","Milano|Milano","Modena|Modena","Napoli|Napoli","Novara|Novara","Nuoro|Nuoro",
+"Oristano|Oristano","Padova|Padova","Palermo|Palermo","Parma|Parma","Pavia|Pavia","Perugia|Perugia",
+"Pescara|Pescara","Piacenza|Piacenza","Pisa|Pisa","Pistoia|Pistoia","Pordenone|Pordenone",
+"Potenza|Potenza","Prato|Prato","Ragusa|Ragusa","Ravenna|Ravenna","Reggio Calabria|Reggio Calabria",
+"Reggio Emilia|Reggio Emilia","Rieti|Rieti","Rimini|Rimini","Roma|Roma","Rovigo|Rovigo",
+"Salerno|Salerno","Sassari|Sassari","Savona|Savona","Siena|Siena","Siracusa|Siracusa",
+"Sondrio|Sondrio","Taranto|Taranto","Teramo|Teramo","Terni|Terni","Torino|Torino","Trapani|Trapani",
+"Trento|Trento","Treviso|Treviso","Trieste|Trieste","Udine|Udine","Varese|Varese","Venezia|Venezia",
+"Vercelli|Vercelli","Verona|Verona","Vibo Valentia|Vibo Valentia","Vicenza|Vicenza","Viterbo|Viterbo",
+// capoluoghi di province con nome composto
+"Andria|Barletta-Andria-Trani","Barletta|Barletta-Andria-Trani","Trani|Barletta-Andria-Trani",
+"Forlì|Forlì-Cesena","Cesena|Forlì-Cesena","Pesaro|Pesaro e Urbino","Urbino|Pesaro e Urbino",
+"Massa|Massa-Carrara","Carrara|Massa-Carrara","Monza|Monza e Brianza",
+"Verbania|Verbano-Cusio-Ossola","Carbonia|Sud Sardegna","Iglesias|Sud Sardegna",
+// comuni maggiori
+"Sesto San Giovanni|Milano","Cinisello Balsamo|Milano","Rho|Milano","Legnano|Milano",
+"Bollate|Milano","Paderno Dugnano|Milano","Cologno Monzese|Milano","San Donato Milanese|Milano",
+"Segrate|Milano","Corsico|Milano","Rozzano|Milano","Pioltello|Milano","Gorgonzola|Milano",
+"Abbiategrasso|Milano","Magenta|Milano","San Giuliano Milanese|Milano","Melzo|Milano",
+"Cesano Boscone|Milano","Buccinasco|Milano","Garbagnate Milanese|Milano","Novate Milanese|Milano",
+"Lissone|Monza e Brianza","Desio|Monza e Brianza","Seregno|Monza e Brianza","Cesano Maderno|Monza e Brianza",
+"Vimercate|Monza e Brianza","Limbiate|Monza e Brianza","Brugherio|Monza e Brianza","Meda|Monza e Brianza",
+"Giussano|Monza e Brianza","Muggiò|Monza e Brianza","Nova Milanese|Monza e Brianza",
+"Bresso|Milano","Cernusco sul Naviglio|Milano","Trezzano sul Naviglio|Milano",
+"Busto Arsizio|Varese","Gallarate|Varese","Saronno|Varese","Somma Lombardo|Varese","Tradate|Varese",
+"Cassano Magnago|Varese","Sesto Calende|Varese","Luino|Varese",
+"Cantù|Como","Erba|Como","Mariano Comense|Como","Olgiate Comasco|Como",
+"Merate|Lecco","Calolziocorte|Lecco","Mandello del Lario|Lecco",
+"Treviglio|Bergamo","Seriate|Bergamo","Dalmine|Bergamo","Albino|Bergamo","Romano di Lombardia|Bergamo",
+"Caravaggio|Bergamo","Alzano Lombardo|Bergamo","Clusone|Bergamo",
+"Desenzano del Garda|Brescia","Lumezzane|Brescia","Montichiari|Brescia","Palazzolo sull'Oglio|Brescia",
+"Chiari|Brescia","Rovato|Brescia","Darfo Boario Terme|Brescia","Ghedi|Brescia","Manerbio|Brescia",
+"Crema|Cremona","Casalmaggiore|Cremona","Codogno|Lodi","Vigevano|Pavia","Voghera|Pavia",
+"Mortara|Pavia","Stradella|Pavia",
+"Moncalieri|Torino","Collegno|Torino","Rivoli|Torino","Nichelino|Torino","Settimo Torinese|Torino",
+"Grugliasco|Torino","Chieri|Torino","Pinerolo|Torino","Venaria Reale|Torino","Ivrea|Torino",
+"Orbassano|Torino","Carmagnola|Torino","Chivasso|Torino","Alpignano|Torino","Beinasco|Torino",
+"Alba|Cuneo","Bra|Cuneo","Fossano|Cuneo","Mondovì|Cuneo","Savigliano|Cuneo","Saluzzo|Cuneo",
+"Casale Monferrato|Alessandria","Novi Ligure|Alessandria","Acqui Terme|Alessandria","Tortona|Alessandria",
+"Borgomanero|Novara","Arona|Novara","Domodossola|Verbano-Cusio-Ossola",
+"Sanremo|Imperia","Ventimiglia|Imperia","Albenga|Savona","Alassio|Savona","Finale Ligure|Savona",
+"Chiavari|Genova","Rapallo|Genova","Sestri Levante|Genova","Lavagna|Genova","Sarzana|La Spezia",
+"Carpi|Modena","Sassuolo|Modena","Formigine|Modena","Vignola|Modena","Mirandola|Modena",
+"Castelfranco Emilia|Modena","Pavullo nel Frignano|Modena","Maranello|Modena",
+"Imola|Bologna","Casalecchio di Reno|Bologna","San Lazzaro di Savena|Bologna","Budrio|Bologna",
+"Castel Maggiore|Bologna","Zola Predosa|Bologna","Molinella|Bologna",
+"Faenza|Ravenna","Lugo|Ravenna","Cervia|Ravenna","Riccione|Rimini","Cattolica|Rimini",
+"Santarcangelo di Romagna|Rimini","Bellaria-Igea Marina|Rimini",
+"Fidenza|Parma","Salsomaggiore Terme|Parma","Fiorenzuola d'Arda|Piacenza",
+"Correggio|Reggio Emilia","Scandiano|Reggio Emilia","Casalgrande|Reggio Emilia","Guastalla|Reggio Emilia",
+"Cento|Ferrara","Comacchio|Ferrara","Argenta|Ferrara",
+"Empoli|Firenze","Scandicci|Firenze","Sesto Fiorentino|Firenze","Campi Bisenzio|Firenze",
+"Bagno a Ripoli|Firenze","Figline e Incisa Valdarno|Firenze","Pontassieve|Firenze","Fucecchio|Firenze",
+"Viareggio|Lucca","Camaiore|Lucca","Capannori|Lucca","Pietrasanta|Lucca",
+"Pontedera|Pisa","Cascina|Pisa","San Giuliano Terme|Pisa","Piombino|Livorno","Cecina|Livorno",
+"Rosignano Marittimo|Livorno","Portoferraio|Livorno",
+"Montecatini Terme|Pistoia","Pescia|Pistoia","Quarrata|Pistoia","Poggibonsi|Siena",
+"Colle di Val d'Elsa|Siena","Montepulciano|Siena","Follonica|Grosseto","Orbetello|Grosseto",
+"Chiusi|Siena","Sansepolcro|Arezzo","Montevarchi|Arezzo","Cortona|Arezzo",
+"Foligno|Perugia","Città di Castello|Perugia","Spoleto|Perugia","Assisi|Perugia","Gubbio|Perugia",
+"Bastia Umbra|Perugia","Todi|Perugia","Orvieto|Terni","Narni|Terni","Amelia|Terni",
+"Jesi|Ancona","Senigallia|Ancona","Falconara Marittima|Ancona","Osimo|Ancona","Fabriano|Ancona",
+"Civitanova Marche|Macerata","Recanati|Macerata",
+"Tolentino|Macerata","San Benedetto del Tronto|Ascoli Piceno","Fano|Pesaro e Urbino",
+"Porto San Giorgio|Fermo","Porto Sant'Elpidio|Fermo",
+"Guidonia Montecelio|Roma","Fiumicino|Roma","Pomezia|Roma","Tivoli|Roma","Velletri|Roma",
+"Civitavecchia|Roma","Anzio|Roma","Nettuno|Roma","Marino|Roma","Ardea|Roma","Albano Laziale|Roma",
+"Ciampino|Roma","Frascati|Roma","Monterotondo|Roma","Colleferro|Roma","Genzano di Roma|Roma",
+"Latina Scalo|Latina","Aprilia|Latina","Terracina|Latina","Formia|Latina","Fondi|Latina",
+"Gaeta|Latina","Sabaudia|Latina","Cisterna di Latina|Latina",
+"Cassino|Frosinone","Sora|Frosinone","Alatri|Frosinone","Anagni|Frosinone",
+"Giugliano in Campania|Napoli","Torre del Greco|Napoli","Pozzuoli|Napoli","Casoria|Napoli",
+"Castellammare di Stabia|Napoli","Afragola|Napoli","Marano di Napoli|Napoli","Acerra|Napoli",
+"Portici|Napoli","Ercolano|Napoli","Casalnuovo di Napoli|Napoli","Somma Vesuviana|Napoli",
+"Nola|Napoli","Torre Annunziata|Napoli","Sorrento|Napoli","Ischia|Napoli","Frattamaggiore|Napoli",
+"Aversa|Caserta","Marcianise|Caserta","Maddaloni|Caserta","Santa Maria Capua Vetere|Caserta",
+"Battipaglia|Salerno","Cava de' Tirreni|Salerno","Scafati|Salerno","Nocera Inferiore|Salerno",
+"Eboli|Salerno","Pagani|Salerno","Angri|Salerno","Sarno|Salerno","Vallo della Lucania|Salerno",
+"Ariano Irpino|Avellino","Mercogliano|Avellino",
+"Altamura|Bari","Molfetta|Bari","Bitonto|Bari","Monopoli|Bari","Gravina in Puglia|Bari",
+"Corato|Bari","Bisceglie|Barletta-Andria-Trani","Ruvo di Puglia|Bari","Putignano|Bari",
+"Martina Franca|Taranto","Massafra|Taranto","Grottaglie|Taranto","Manduria|Taranto",
+"Nardò|Lecce","Galatina|Lecce","Copertino|Lecce","Gallipoli|Lecce","Otranto|Lecce","Maglie|Lecce",
+"Cerignola|Foggia","San Severo|Foggia","Manfredonia|Foggia","Lucera|Foggia","Vieste|Foggia",
+"Fasano|Brindisi","Ostuni|Brindisi","Francavilla Fontana|Brindisi","Mesagne|Brindisi",
+"Lamezia Terme|Catanzaro","Rende|Cosenza","Corigliano-Rossano|Cosenza","Castrovillari|Cosenza",
+"Paola|Cosenza","Cetraro|Cosenza","Amantea|Cosenza","Tropea|Vibo Valentia",
+"Acireale|Catania","Misterbianco|Catania","Paternò|Catania","Caltagirone|Catania","Adrano|Catania",
+"Giarre|Catania","Mascalucia|Catania","Bronte|Catania","Aci Catena|Catania",
+"Bagheria|Palermo","Monreale|Palermo","Carini|Palermo","Partinico|Palermo","Termini Imerese|Palermo",
+"Cefalù|Palermo","Corleone|Palermo","Marsala|Trapani","Mazara del Vallo|Trapani","Alcamo|Trapani",
+"Castelvetrano|Trapani","Erice|Trapani","Modica|Ragusa","Vittoria|Ragusa","Comiso|Ragusa",
+"Scicli|Ragusa","Avola|Siracusa","Noto|Siracusa","Augusta|Siracusa","Lentini|Siracusa",
+"Barcellona Pozzo di Gotto|Messina","Milazzo|Messina","Patti|Messina","Taormina|Messina",
+"Sciacca|Agrigento","Licata|Agrigento","Canicattì|Agrigento","Favara|Agrigento",
+"Gela|Caltanissetta","Niscemi|Caltanissetta","Piazza Armerina|Enna",
+"Quartu Sant'Elena|Cagliari","Selargius|Cagliari","Assemini|Cagliari","Capoterra|Cagliari",
+"Olbia|Sassari","Alghero|Sassari","Porto Torres|Sassari","Ozieri|Sassari",
+"Tortolì|Nuoro","Macomer|Nuoro","Villacidro|Sud Sardegna","Sanluri|Sud Sardegna",
+"Chioggia|Venezia","Mira|Venezia","San Donà di Piave|Venezia","Jesolo|Venezia","Mestre|Venezia",
+"Spinea|Venezia","Portogruaro|Venezia","Mirano|Venezia",
+"Castelfranco Veneto|Treviso","Conegliano|Treviso","Montebelluna|Treviso","Vittorio Veneto|Treviso",
+"Mogliano Veneto|Treviso","Oderzo|Treviso","Paese|Treviso",
+"Bassano del Grappa|Vicenza","Schio|Vicenza","Thiene|Vicenza","Arzignano|Vicenza","Valdagno|Vicenza",
+"Villafranca di Verona|Verona","Legnago|Verona","San Bonifacio|Verona","Bussolengo|Verona",
+"Peschiera del Garda|Verona","Negrar|Verona",
+"Abano Terme|Padova","Cittadella|Padova","Este|Padova","Selvazzano Dentro|Padova","Albignasego|Padova",
+"Adria|Rovigo","Feltre|Belluno","Cortina d'Ampezzo|Belluno",
+"Merano|Bolzano","Bressanone|Bolzano","Brunico|Bolzano","Laives|Bolzano",
+"Rovereto|Trento","Pergine Valsugana|Trento","Arco|Trento","Riva del Garda|Trento",
+"Monfalcone|Gorizia","Cervignano del Friuli|Udine","Codroipo|Udine","Tolmezzo|Udine",
+"Sacile|Pordenone","Spilimbergo|Pordenone",
+"Vasto|Chieti","Lanciano|Chieti","Ortona|Chieti","Francavilla al Mare|Chieti",
+"Montesilvano|Pescara","Giulianova|Teramo","Roseto degli Abruzzi|Teramo","Alba Adriatica|Teramo",
+"Avezzano|L'Aquila","Sulmona|L'Aquila","Termoli|Campobasso","Melfi|Potenza","Policoro|Matera",
+"Cassano d'Adda|Milano","Casarano|Lecce","Rossano|Cosenza","Cerveteri|Roma","Ladispoli|Roma"
+];
+
 const PROVINCE = ["Agrigento","Alessandria","Ancona","Aosta","Arezzo","Ascoli Piceno","Asti","Avellino","Bari","Barletta-Andria-Trani","Belluno","Benevento","Bergamo","Biella","Bologna","Bolzano","Brescia","Brindisi","Cagliari","Caltanissetta","Campobasso","Caserta","Catania","Catanzaro","Chieti","Como","Cosenza","Cremona","Crotone","Cuneo","Enna","Fermo","Ferrara","Firenze","Foggia","Forlì-Cesena","Frosinone","Genova","Gorizia","Grosseto","Imperia","Isernia","La Spezia","L'Aquila","Latina","Lecce","Lecco","Livorno","Lodi","Lucca","Macerata","Mantova","Massa-Carrara","Matera","Messina","Milano","Modena","Monza e Brianza","Napoli","Novara","Nuoro","Oristano","Padova","Palermo","Parma","Pavia","Perugia","Pesaro e Urbino","Pescara","Piacenza","Pisa","Pistoia","Pordenone","Potenza","Prato","Ragusa","Ravenna","Reggio Calabria","Reggio Emilia","Rieti","Rimini","Roma","Rovigo","Salerno","Sassari","Savona","Siena","Siracusa","Sondrio","Sud Sardegna","Taranto","Teramo","Terni","Torino","Trapani","Trento","Treviso","Trieste","Udine","Varese","Venezia","Verbano-Cusio-Ossola","Vercelli","Verona","Vibo Valentia","Vicenza","Viterbo"];
 
 const MESTIERI = ["Idraulico","Elettricista","Imbianchino","Muratore / Ristrutturazioni","Falegname","Climatizzazione e caldaie","Giardinaggio","Traslochi","Pulizie","Fabbro / Sicurezza","Piastrellista","Cartongessista","Infissi e serramenti","Insegnante / Ripetizioni","Parrucchiere / Estetista","Massaggiatore / Benessere","Fisioterapista / Osteopata","Nutrizionista","Personal trainer","Fotografo / Videomaker","Chef / Catering","Wedding planner","Commercialista","Avvocato","Consulente","Architetto / Geometra","Interior designer","Tecnico PC / Elettrodomestici","Web / Grafica","Babysitter / Assistenza","Dog sitter / Toelettatura","Sarto / Riparazioni","Meccanico / Carrozziere","Altro"];
@@ -316,6 +509,92 @@ VOLUME.forEach((v,i)=>sel('volume').insertAdjacentHTML('beforeend',
 
 let ruolo = null;
 
+/* ─── Completamento della città ───
+   Scrivendo due lettere compaiono i comuni che iniziano così; scegliendone
+   uno la provincia si compila da sola. Si può comunque scrivere a mano
+   un comune non in elenco: in quel caso la provincia resta da scegliere. */
+const senzaAccenti = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const INDICE = COMUNI.map(c=>{const [n,pr]=c.split('|');return {n,pr,k:senzaAccenti(n)};});
+const boxSugg = sel('sugg'), inCitta = sel('citta'), badge = sel('autoProv');
+let evidenziato = -1, elencoVisibile = [];
+
+function cercaComuni(testo){
+  const k = senzaAccenti(testo).trim();
+  if(k.length < 2) return [];
+  const inizia = INDICE.filter(c=>c.k.startsWith(k));
+  const dentro = k.length >= 3 ? INDICE.filter(c=>!c.k.startsWith(k) && c.k.includes(k)) : [];
+  return inizia.concat(dentro).slice(0, 8);
+}
+
+function mostraSugg(testo){
+  elencoVisibile = cercaComuni(testo);
+  evidenziato = -1;
+  if(!elencoVisibile.length){ chiudiSugg(); return; }
+  const k = senzaAccenti(testo).trim();
+  boxSugg.innerHTML = elencoVisibile.map((c,i)=>{
+    const p = c.k.indexOf(k);
+    const nome = p < 0 ? c.n
+      : c.n.slice(0,p) + '<mark>' + c.n.slice(p,p+k.length) + '</mark>' + c.n.slice(p+k.length);
+    return '<button type="button" role="option" data-i="'+i+'"><b>'+nome+'</b><span>'+c.pr+'</span></button>';
+  }).join('');
+  boxSugg.classList.add('on');
+  inCitta.setAttribute('aria-expanded','true');
+  boxSugg.querySelectorAll('button').forEach(b=>
+    b.addEventListener('mousedown',e=>{ e.preventDefault(); scegli(+b.dataset.i); }));
+}
+function chiudiSugg(){
+  boxSugg.classList.remove('on'); boxSugg.innerHTML='';
+  inCitta.setAttribute('aria-expanded','false'); evidenziato=-1;
+}
+function scegli(i){
+  const c = elencoVisibile[i]; if(!c) return;
+  inCitta.value = c.n;
+  sel('prov').value = c.pr;
+  badge.style.display = 'inline-grid';
+  chiudiSugg();
+}
+inCitta.addEventListener('input',()=>{ badge.style.display='none'; mostraSugg(inCitta.value); });
+inCitta.addEventListener('focus',()=>{ if(inCitta.value.length>=2) mostraSugg(inCitta.value); });
+inCitta.addEventListener('blur',()=>setTimeout(()=>{
+  chiudiSugg();
+  /* se il nome è stato scritto per intero senza toccare i suggerimenti,
+     riconosco lo stesso il comune e compilo la provincia */
+  const k = senzaAccenti(inCitta.value).trim();
+  if(!k) return;
+  const esatto = INDICE.find(c=>c.k===k);
+  if(esatto){
+    inCitta.value = esatto.n;
+    sel('prov').value = esatto.pr;
+    badge.style.display = 'inline-grid';
+  }
+},130));
+inCitta.addEventListener('keydown',e=>{
+  const b = boxSugg.querySelectorAll('button');
+  if(!b.length) return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    evidenziato = (evidenziato + (e.key==='ArrowDown'?1:-1) + b.length) % b.length;
+    b.forEach((x,i)=>x.classList.toggle('sel',i===evidenziato));
+    b[evidenziato].scrollIntoView({block:'nearest'});
+  } else if(e.key==='Enter' && evidenziato>=0){ e.preventDefault(); scegli(evidenziato); }
+  else if(e.key==='Escape') chiudiSugg();
+});
+
+/* ─── "Altro" fra i servizi del cliente: campo libero, obbligatorio ─── */
+sel('servizi').addEventListener('change',()=>{
+  const altro = [...document.querySelectorAll('#servizi input:checked')]
+                  .some(x=>x.value === 'Altro');
+  sel('boxServAltro').classList.toggle('nascosto', !altro);
+  if(altro) setTimeout(()=>sel('servAltro').focus(), 120);
+});
+
+/* ─── "Altro" mestiere: campo libero, obbligatorio ─── */
+sel('mestiere').addEventListener('change',()=>{
+  const altro = sel('mestiere').value === 'Altro';
+  sel('boxAltro').classList.toggle('nascosto', !altro);
+  if(altro) setTimeout(()=>sel('mestiereAltro').focus(), 120);
+});
+
 document.querySelectorAll('[data-ruolo]').forEach(b=>b.addEventListener('click',()=>{
   ruolo = b.dataset.ruolo;
   document.querySelectorAll('[data-ruolo]').forEach(x=>x.classList.toggle('on',x===b));
@@ -323,6 +602,7 @@ document.querySelectorAll('[data-ruolo]').forEach(b=>b.addEventListener('click',
   sel('soloPro').classList.toggle('nascosto',!pro);
   sel('soloCli').classList.toggle('nascosto',pro);
   sel('t2').textContent = pro ? 'Parlaci del tuo lavoro' : 'I tuoi dati';
+  sel('citta').placeholder = pro ? 'Dove lavori…' : 'Dove cerchi…';
   sel('s2').textContent = pro
     ? 'Servono a capire quali zone e quali mestieri coprire per primi. Un minuto, non di più.'
     : 'Serve a capire da dove partire e quali servizi attivare per primi.';
@@ -356,9 +636,22 @@ sel('invia').addEventListener('click',async ()=>{
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v('email')))
                     return mostraErrore('Controlla l\u2019indirizzo email: manca qualcosa.','email');
   if(!v('citta'))   return mostraErrore('Manca la città.','citta');
-  if(!v('prov'))    return mostraErrore('Scegli la provincia.','prov');
-  if(ruolo==='professionista' && !v('mestiere'))
-                    return mostraErrore('Dicci che mestiere fai.','mestiere');
+  if(!v('prov'))    return mostraErrore('Scegli la provincia: se la città non è in elenco, indicala tu.','prov');
+  if(ruolo==='cliente'){
+    const scelti = [...document.querySelectorAll('#servizi input:checked')];
+    if(!scelti.length)
+      return mostraErrore('Scegli almeno un servizio: anche solo per capire da dove partire.','servizi');
+    if(scelti.some(x=>x.value==='Altro') && !v('servAltro'))
+      return mostraErrore('Scrivi di cosa avresti bisogno.','servAltro');
+  }
+  if(ruolo==='professionista'){
+    if(!v('mestiere'))  return mostraErrore('Dicci che mestiere fai.','mestiere');
+    if(v('mestiere')==='Altro' && !v('mestiereAltro'))
+                        return mostraErrore('Scrivi qual è il tuo mestiere.','mestiereAltro');
+    if(!v('anni'))      return mostraErrore('Dicci da quanti anni lavori.','anni');
+    if(!v('raggio'))    return mostraErrore('Indica quanto ti sposti per lavoro.','raggio');
+    if(!v('piva'))      return mostraErrore('Indica la tua posizione fiscale.','piva');
+  }
   if(!sel('privacy').checked)
                     return mostraErrore('Per iscriverti serve il consenso al trattamento dei dati.','privacy');
 
@@ -366,10 +659,14 @@ sel('invia').addEventListener('click',async ()=>{
     inviato: new Date().toISOString(),
     ruolo, nome:v('nome'), cognome:v('cognome'), email:v('email'),
     citta:v('citta'), provincia:v('prov'), telefono:v('tel'),
-    mestiere:v('mestiere'), specialita:v('specialita'), anni:v('anni'),
+    mestiere: v('mestiere')==='Altro' ? v('mestiereAltro') : v('mestiere'),
+    mestiereOriginale: v('mestiere'),
+    specialita:v('specialita'), anni:v('anni'),
     raggio:v('raggio'), fiscale:v('piva'), sito:v('sito'),
     volume:(document.querySelector('input[name=vol]:checked')||{}).value||'',
-    servizi:[...document.querySelectorAll('#servizi input:checked')].map(x=>x.value).join(', '),
+    servizi:[...document.querySelectorAll('#servizi input:checked')]
+              .map(x=>x.value==='Altro' && v('servAltro') ? 'Altro: '+v('servAltro') : x.value)
+              .join(', '),
     quando:v('quando'), fonte:v('fonte'), note:v('note'),
     pagina: location.href
   };
