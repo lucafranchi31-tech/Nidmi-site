@@ -38,5 +38,97 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <p>Il link è vecchio o c'è un refuso nell'indirizzo. Torna alla home e riparti da lì.</p>
   <a href="/">Vai alla home</a>
 </main>
+
+<!-- ═══════════ MISURAZIONE VISITE ═══════════
+     Incolla il tuo codice Google Analytics fra le virgolette qui sotto.
+     Lo trovi in Analytics → Amministrazione → Flussi di dati → il tuo sito.
+     Ha questa forma:  G-XXXXXXXXXX
+     Finché resta vuoto non viene caricato niente e il banner non compare. -->
+<script>
+const MISURA = "";
+</script>
+
+<style>
+.ck{position:fixed;left:0;right:0;bottom:0;z-index:400;display:none;
+  background:#fff;border-top:1px solid #DBEAFE;box-shadow:0 -8px 30px rgba(15,31,61,.16);
+  padding:18px clamp(18px,5vw,40px) calc(18px + env(safe-area-inset-bottom,0px));
+  font-family:"Inter",system-ui,sans-serif;color:#0F172A}
+.ck.on{display:block;animation:ckSu .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes ckSu{from{transform:translateY(100%)}to{transform:none}}
+.ck-in{max-width:900px;margin:0 auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ck-tx{flex:1;min-width:240px;font-size:14px;line-height:1.55;color:#64748B}
+.ck-tx b{display:block;color:#0F172A;font-size:15.5px;font-weight:800;margin-bottom:4px;letter-spacing:-.02em}
+.ck-tx a{color:#1E40AF}
+.ck-bt{display:flex;gap:10px;flex:none}
+.ck-bt button{border:none;border-radius:11px;padding:12px 20px;font-weight:700;font-size:14.5px;
+  cursor:pointer;font-family:inherit;transition:transform .16s,background .18s}
+.ck-bt button:hover{transform:translateY(-2px)}
+.ck-si{background:#F59E0B;color:#fff;box-shadow:0 5px 16px rgba(245,158,11,.4)}
+.ck-no{background:#EFF6FF;color:#1E40AF}
+@media(max-width:560px){
+  .ck-in{gap:14px}
+  .ck-bt{width:100%}
+  .ck-bt button{flex:1}
+}
+</style>
+
+<div class="ck" id="ck" role="dialog" aria-label="Preferenze cookie">
+  <div class="ck-in">
+    <p class="ck-tx"><b>Un attimo solo</b>
+      Vorremmo capire quante persone visitano il sito e da dove arrivano, con Google Analytics.
+      Sono dati anonimi e servono solo a noi. Puoi dire di no: il sito funziona identico.
+      <a href="privacy.html">Informativa privacy</a></p>
+    <div class="ck-bt">
+      <button class="ck-no" id="ckNo" type="button">No, grazie</button>
+      <button class="ck-si" id="ckSi" type="button">Va bene</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const CHIAVE = 'nidmi_cookie';
+  const banner = document.getElementById('ck');
+
+  function ricorda(v){ try{ localStorage.setItem(CHIAVE, v); }catch(_){} }
+  function scelta(){ try{ return localStorage.getItem(CHIAVE); }catch(_){ return null; } }
+
+  function accendiAnalytics(){
+    if(!MISURA || window.__ga) return;
+    window.__ga = true;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + MISURA;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', MISURA, { anonymize_ip: true });
+  }
+
+  /* Il banner compare solo se c'è un codice da attivare e se la persona
+     non ha già scelto. Senza consenso non viene caricato nulla.        */
+  if(MISURA){
+    const s = scelta();
+    if(s === 'si') accendiAnalytics();
+    else if(s !== 'no') setTimeout(()=>banner.classList.add('on'), 900);
+  }
+
+  document.getElementById('ckSi').addEventListener('click',()=>{
+    ricorda('si'); banner.classList.remove('on'); accendiAnalytics();
+  });
+  document.getElementById('ckNo').addEventListener('click',()=>{
+    ricorda('no'); banner.classList.remove('on');
+  });
+
+  /* Richiamabile da un link "Preferenze cookie" in qualsiasi pagina */
+  window.preferenzeCookie = function(){
+    try{ localStorage.removeItem(CHIAVE); }catch(_){}
+    banner.classList.add('on');
+  };
+})();
+</script>
+<!-- ═══════════ fine misurazione ═══════════ -->
+
 </body>
 </html>
